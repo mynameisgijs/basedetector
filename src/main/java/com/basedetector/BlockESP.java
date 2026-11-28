@@ -2,7 +2,7 @@ package com.basedetector;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.*;
-import net.minecraft.client.render.WorldRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.math.*;
 import net.minecraft.world.chunk.WorldChunk;
@@ -73,30 +73,4 @@ public class BlockESP {
 
                 for (int x = 0; x < 16; x++) {
                     for (int y = minY; y < maxY; y++) {
-                        for (int z = 0; z < 16; z++) {
-                            BlockPos bp = new BlockPos(startX + x, y, startZ + z);
-                            if (BaseDetectorMod.config.espBlocks.contains(
-                                    chunk.getBlockState(bp).getBlock())) {
-                                targets.add(bp);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private static void drawBox(BufferBuilder buf, Matrix4f mat,
-                                float x, float y, float z,
-                                float r, float g, float b, float a) {
-        int[][] edges = {
-            {0,0,0,1,0,0},{1,0,0,1,1,0},{1,1,0,0,1,0},{0,1,0,0,0,0},
-            {0,0,1,1,0,1},{1,0,1,1,1,1},{1,1,1,0,1,1},{0,1,1,0,0,1},
-            {0,0,0,0,0,1},{1,0,0,1,0,1},{1,1,0,1,1,1},{0,1,0,0,1,1}
-        };
-        for (int[] e : edges) {
-            buf.vertex(mat, x+e[0], y+e[1], z+e[2]).color(r,g,b,a);
-            buf.vertex(mat, x+e[3], y+e[4], z+e[5]).color(r,g,b,a);
-        }
-    }
-}
+                        for (int z = 0; z
