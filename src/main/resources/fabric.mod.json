@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "basedetector",
+  "version": "${version}",
+  "name": "Base Detector",
+  "description": "Detects player bases via chunk scoring and provides block ESP.",
+  "authors": ["Axiom"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.basedetector.BaseDetectorMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "fabric-api": "*",
+    "minecraft": "~1.21.1"
+  }
+}
