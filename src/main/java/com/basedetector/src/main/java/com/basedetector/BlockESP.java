@@ -15,6 +15,7 @@ public class BlockESP {
     private static final List<BlockPos> targets = new ArrayList<>();
     private static long lastScan = 0;
     private static final long SCAN_INTERVAL_MS = 2000;
+
     public static void render(WorldRenderContext context) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.world == null || client.player == null) return;
@@ -43,7 +44,8 @@ public class BlockESP {
         for (BlockPos pos : targets) {
             double dx = pos.getX() - camPos.x;
             double dy = pos.getY() - camPos.y;
-            double dz = pos.getZ() - camPos.z;            double dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
+            double dz = pos.getZ() - camPos.z;
+            double dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
             if (dist > 128) continue;
             drawBox(buffer, matrix, (float)dx, (float)dy, (float)dz, 1f, 0.3f, 0.9f, 1f);
         }
@@ -53,6 +55,7 @@ public class BlockESP {
         RenderSystem.enableDepthTest();
         RenderSystem.disableBlend();
     }
+
     private static void scanBlocks(MinecraftClient client) {
         targets.clear();
         ChunkPos playerChunk = client.player.getChunkPos();
