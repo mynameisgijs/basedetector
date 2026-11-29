@@ -43,7 +43,16 @@ public class BlockESP {
         for (BlockPos pos : targets) {
             double dx = pos.getX() - camPos.x;
             double dy = pos.getY() - camPos.y;
-            double dz = pos.getZ() - camPos.z;
+            double dz = pos.getZ() - camPos.z;            double dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
+            if (dist > 128) continue;
+            drawBox(buffer, matrix, (float)dx, (float)dy, (float)dz, 1f, 0.3f, 0.9f, 1f);
+        }
+
+        BufferRenderer.drawWithGlobalProgram(buffer.end());
+
+        RenderSystem.enableDepthTest();
+        RenderSystem.disableBlend();
+    }
     private static void scanBlocks(MinecraftClient client) {
         targets.clear();
         ChunkPos playerChunk = client.player.getChunkPos();
